@@ -1,55 +1,31 @@
-import java.util.Random;
+import java.util.Scanner; // 1. Must have this at the very top!
 
-/**
- * Goal: Randomly decide which player starts and assign symbols (X/O).
- * Actors: Game System
- * Concepts: Random Generation, Conditional Logic, State Management
- */
-public class TicTacToeInitializer {
-
-    // Game State Variables
-    private String player1Name = "Player 1";
-    private String player2Name = "Player 2";
-    private String currentPlayer;
-    private char player1Symbol;
-    private char player2Symbol;
-
-    public void initializeGame() {
-        System.out.println("--- Starting New Game ---");
+public class Main {
+    public static void main(String[] args) {
+        // We create the scanner once here
+        Scanner scanner = new Scanner(System.in);
         
-        // 1. Random Number Generation (Toss)
-        Random random = new Random();
-        int toss = random.nextInt(2); // Generates 0 or 1
-        
-        // 2. Conditional Logic for Assignment
-        if (toss == 0) {
-            // Player 1 wins the toss
-            this.currentPlayer = player1Name;
-            this.player1Symbol = 'X'; // X typically goes first
-            this.player2Symbol = 'O';
-            System.out.println(player1Name + " wins the toss.");
-        } else {
-            // Player 2 wins the toss
-            this.currentPlayer = player2Name;
-            this.player2Symbol = 'X'; // X typically goes first
-            this.player1Symbol = 'O';
-            System.out.println(player2Name + " wins the toss.");
-        }
-
-        // Output results (Store state)
-        System.out.println("Setup Complete:");
-        System.out.println(player1Name + " is: " + player1Symbol);
-        System.out.println(player2Name + " is: " + player2Symbol);
-        System.out.println("First player: " + currentPlayer);
+        // Calling the method
+        int slot = getSlotChoice(scanner);
+        System.out.println("You chose slot: " + slot);
     }
 
-    // Getters to retrieve the state for further gameplay
-    public String getCurrentPlayer() { return currentPlayer; }
-    public char getPlayer1Symbol() { return player1Symbol; }
-    public char getPlayer2Symbol() { return player2Symbol; }
-
-    public static void main(String[] args) {
-        TicTacToeInitializer game = new TicTacToeInitializer();
-        game.initializeGame();
+    // 2. This method must be 'static' if called from main
+    public static int getSlotChoice(Scanner scanner) {
+        int slot = -1;
+        while (slot < 1 || slot > 9) {
+            System.out.print("Enter a slot (1-9): ");
+            String input = scanner.nextLine(); 
+            
+            try {
+                slot = Integer.parseInt(input); 
+                if (slot < 1 || slot > 9) {
+                    System.out.println("Out of range! Pick 1-9.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
+            }
+        }
+        return slot;
     }
 }
